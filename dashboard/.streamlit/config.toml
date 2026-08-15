@@ -1,0 +1,113 @@
+# NovaCorp attrition-risk dashboard — deck theme.
+#
+# The palette is lifted verbatim from reports/build_datathon_deck.py, which built
+# "Datathon 2026.pptx", so the app and the deck are visibly the same product:
+#
+#     NAVY  #2A4263   headings, chart ink, the entity NovaCorp-Origin
+#     MID   #3A6B95   primary / interactive (dark enough for white button text)
+#     BLUE  #3E8CB7   accent bars, underlines, the highlight rule under a title
+#     GREY  #6E7C8F   secondary text
+#     LIGHT #EEF3F8   the deck's pale-blue panel and decorative-circle fill
+#     LINE  #C5D3E0 / #B9CFE2   panel borders and rules
+#
+# Two colours are added that the deck does not name, for findings that are good
+# or bad rather than neutral: teal #1B8073 and coral #C1462F. They are picked to
+# sit inside the navy/blue family's temperature and to stay separable under
+# deuteranopia and protanopia. Nothing in the app relies on them alone — every
+# status also carries an icon and a word.
+#
+# Only [theme] is defined (no [theme.dark]), which deliberately locks the app to
+# the light surface the deck was designed on. A viewer's dark-mode preference
+# cannot silently repaint a submission deliverable mid-demo.
+
+[theme]
+base = "light"
+
+primaryColor = "#3A6B95"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF3F8"
+textColor = "#1B2A3A"
+linkColor = "#3A6B95"
+linkUnderline = false
+borderColor = "#D6E2EE"
+codeBackgroundColor = "#F2F6FA"
+codeTextColor = "#2A4263"
+
+# System sans, deliberately. A Google Fonts URL would make first paint depend on
+# a network round trip, and this app is demoed offline from a laptop.
+font = "sans-serif"
+headingFont = "sans-serif"
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["30px", "23px", "18px", "15px", "13px", "12px"]
+headingFontWeights = [650, 640, 640, 620, 620, 620]
+metricValueFontSize = "30px"
+metricValueFontWeight = 650
+
+baseRadius = "8px"
+buttonRadius = "6px"
+showWidgetBorder = true
+showSidebarBorder = true
+
+# Status colours, used by st.badge / :green-badge[] / st.metric deltas.
+redColor = "#C1462F"
+orangeColor = "#B5761B"
+yellowColor = "#C98A1E"
+greenColor = "#1B8073"
+blueColor = "#3E8CB7"
+violetColor = "#6B5B95"
+grayColor = "#6E7C8F"
+
+redBackgroundColor = "#FAE7E2"
+orangeBackgroundColor = "#FBF0DE"
+yellowBackgroundColor = "#FBF3DF"
+greenBackgroundColor = "#DEEFEC"
+blueBackgroundColor = "#E4EFF7"
+violetBackgroundColor = "#EAE7F2"
+grayBackgroundColor = "#ECEFF3"
+
+redTextColor = "#8E3221"
+orangeTextColor = "#7E5211"
+yellowTextColor = "#7E5711"
+greenTextColor = "#125A51"
+blueTextColor = "#2A4263"
+violetTextColor = "#4C4069"
+grayTextColor = "#4A5563"
+
+# Fixed categorical order — slot 1 is never re-assigned to a different series
+# between pages. Entities get their colour from ui.ENTITY_COLOR, which follows
+# the entity rather than its rank in whatever filter is on screen.
+chartCategoricalColors = [
+  "#3E8CB7", "#C1462F", "#1B8073", "#C98A1E",
+  "#2A4263", "#6B5B95", "#6E7C8F", "#8C5C8A",
+]
+# Navy ramp, built from the deck's own pale-blue panel up to its darkest rule.
+chartSequentialColors = [
+  "#F5F9FC", "#E6EFF6", "#D2E1EE", "#BAD0E4", "#9FBCD8",
+  "#83A7CA", "#6891BA", "#4F7BA8", "#3A6493", "#254B78",
+]
+chartDivergingColors = [
+  "#8E3221", "#B4553C", "#D08B72", "#E7C0AF", "#F5E4DA",
+  "#DDEBEA", "#A9CFC9", "#6DAFA5", "#3B9083", "#125A51",
+]
+
+dataframeHeaderBackgroundColor = "#EEF3F8"
+dataframeBorderColor = "#D6E2EE"
+
+[theme.sidebar]
+backgroundColor = "#F5F9FC"
+secondaryBackgroundColor = "#E7EFF7"
+codeBackgroundColor = "#E7EFF7"
+textColor = "#1B2A3A"
+borderColor = "#D6E2EE"
+primaryColor = "#3A6B95"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# A raw traceback on screen mid-presentation is the failure mode this app is
+# hardened against. Pages catch what they can and render a message instead; this
+# is the backstop for anything that still escapes.
+showErrorDetails = "none"
+toolbarMode = "minimal"

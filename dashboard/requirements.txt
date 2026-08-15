@@ -1,0 +1,8 @@
+# Exact pins, so the app behaves identically on any machine it is run on.
+# Verified against Python 3.14 on Windows; nothing here needs a compiler.
+streamlit==1.61.1
+pandas==2.3.3
+numpy==2.4.6
+scipy==1.18.0
+statsmodels==0.14.6
+plotly==6.9.0
